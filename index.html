@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>A2 Hosting Uptime Streak Tracker</title>
+<style>
+:root{
+--bg:#0f172a;
+--card:#1e293b;
+--line:#334155;
+--text:#f8fafc;
+--muted:#94a3b8;
+--accent:#22c55e;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:30px;
+}
+.card{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:16px;
+padding:25px;
+width:100%;
+max-width:450px;
+text-align:center;
+}
+h1{margin-bottom:10px}
+p{color:var(--muted)}
+.stats{
+display:flex;
+gap:12px;
+margin:20px 0;
+}
+.stat{
+flex:1;
+background:#111827;
+padding:15px;
+border-radius:10px;
+}
+.value{
+font-size:32px;
+font-weight:bold;
+}
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+margin-top:10px;
+}
+.primary{
+background:var(--accent);
+}
+.cta{
+display:block;
+margin-top:20px;
+background:#facc15;
+color:#000;
+padding:14px;
+border-radius:10px;
+text-decoration:none;
+font-weight:bold;
+}
+footer{
+margin-top:25px;
+font-size:12px;
+color:var(--muted);
+text-align:center;
+max-width:500px;
+}
+</style>
+</head>
+<body>
+
+<h1>🚀 A2 Hosting Uptime Streak Tracker</h1>
+<p>Track daily website checks and maintain your uptime monitoring streak.</p>
+
+<div class="card">
+<div class="stats">
+<div class="stat">
+<div>🔥 Streak</div>
+<div class="value" id="streak">0</div>
+</div>
+<div class="stat">
+<div>✅ Checks</div>
+<div class="value" id="checks">0</div>
+</div>
+</div>
+
+<button class="primary" onclick="checkToday()">I Checked My Website Today</button>
+<button onclick="resetData()">Reset Tracker</button>
+</div>
+
+<a class="cta" href="https://tinyurl.com/yfhvshhs" target="_blank" rel="noopener sponsored">
+🎁 Get A2 Hosting - Up To 75% OFF
+</a>
+
+<footer>
+Affiliate disclosure: This page may earn a commission if you purchase through the link above. Not affiliated with or endorsed by A2 Hosting.
+</footer>
+
+<script>
+let streak=parseInt(localStorage.getItem('a2_streak')||0);
+let checks=parseInt(localStorage.getItem('a2_checks')||0);
+let lastDate=localStorage.getItem('a2_lastDate');
+
+function render(){
+document.getElementById('streak').textContent=streak;
+document.getElementById('checks').textContent=checks;
+}
+
+function checkToday(){
+const today=new Date().toDateString();
+
+if(lastDate===today) return;
+
+if(lastDate){
+const prev=new Date(lastDate);
+const now=new Date(today);
+const diff=Math.floor((now-prev)/86400000);
+
+if(diff===1){
+streak++;
+}else{
+streak=1;
+}
+}else{
+streak=1;
+}
+
+checks++;
+lastDate=today;
+
+localStorage.setItem('a2_streak',streak);
+localStorage.setItem('a2_checks',checks);
+localStorage.setItem('a2_lastDate',lastDate);
+
+render();
+}
+
+function resetData(){
+if(confirm('Reset tracker?')){
+localStorage.clear();
+streak=0;
+checks=0;
+lastDate=null;
+render();
+}
+}
+
+render();
+</script>
+
+</body>
+</html>
